@@ -1,0 +1,8 @@
+       dcl-ds EmployeeDS;
+         EmpNo         packed(6:0) inz(1001);
+         EmpName       char(30)    inz('RAVI KUMAR');
+         EmpDept       char(10)    inz('IT');
+         EmpSalary     packed(9:2) inz(45000.00);
+       end-ds;
+
+

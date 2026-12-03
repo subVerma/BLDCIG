@@ -1,0 +1,31 @@
+--  Generate SQL
+--  Version:                   V7R4M0 190621
+--  Generated on:              09/16/26 09:59:41
+--  Relational Database:       HDTEST05
+--  Standards Option:          Db2 for i
+
+CREATE TRIGGER BLDCIG_DTA.ORD701_INSERT_ORDER
+  AFTER INSERT ON BLDCIG_DTA.ORDER
+  REFERENCING NEW AS N
+  FOR EACH ROW
+  MODE DB2SQL
+  PROGRAM NAME  ORD701
+  SET OPTION  ALWBLK = *ALLREAD ,
+  ALWCPYDTA = *OPTIMIZE ,
+  COMMIT = *CHG ,
+  DECRESULT = (31, 31, 00) ,
+  DLYPRP = *NO ,
+  DYNDFTCOL = *NO ,
+  DYNUSRPRF = *USER ,
+  SRTSEQ = *HEX
+--  SQL1510   30   TGTRLS = V6R1M0 ignored for ORD701_INSERT_ORDER in BLDCIG_
+--                 DTA.
+
+
+--  SQL1510   30   TGTRLS = V6R1M0 ignored for ORD701_INSERT_ORDER in BLDCIG_
+
+--                 DTA.
+BEGIN
+  UPDATE "SAMPLE_DTA".CUSTOMER SET CULASTORD = N.ORDATE WHERE "SAMPLE_DTA".
+    CUSTOMER.CUID = N.ORCUID;
+END;

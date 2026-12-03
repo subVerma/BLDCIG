@@ -1,0 +1,4 @@
+                                            UNIQUE
+                R FPROV                     PFILE(PROVIDER)
+                K PROVNM
+                K PRZIP
